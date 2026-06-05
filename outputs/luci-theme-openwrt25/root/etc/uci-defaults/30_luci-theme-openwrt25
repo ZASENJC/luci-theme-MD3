@@ -1,0 +1,12 @@
+#!/bin/sh
+
+if [ "$PKG_UPGRADE" != 1 ]; then
+	uci get luci.themes.OpenWrt25 >/dev/null 2>&1 || \
+	uci batch <<-EOF
+		set luci.themes.OpenWrt25=/luci-static/openwrt25
+		set luci.main.mediaurlbase=/luci-static/openwrt25
+		commit luci
+	EOF
+fi
+
+exit 0

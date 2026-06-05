@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OPENWRT Theme Preview</title>
+  <link rel="stylesheet" href="luci-theme-openwrt25/htdocs/luci-static/openwrt25/cascade.css">
+  <style>
+    #mainmenu .l2 { max-height: 60rem; }
+    .preview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .preview-card { padding: 1rem; border: 1px solid var(--ow25-border); border-radius: var(--ow25-radius); background: var(--md-sys-color-surface-container-lowest); box-shadow: var(--ow25-shadow-small); }
+    .preview-card strong { display: block; font-size: 1.45rem; margin-top: .3rem; }
+    .preview-card span { color: var(--ow25-muted); font-weight: 650; }
+    .preview-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
+    @media (max-width: 820px) { .preview-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header id="menubar">
+    <button class="navigation" aria-label="Toggle navigation"></button>
+    <div class="hostname">OPENWRT</div>
+    <div class="distversion">LuCI / Material Design 3 adaptive theme by ZASENJC</div>
+    <div id="indicators">
+      <span>LAN 1G</span>
+      <span>WAN Online</span>
+      <span data-style="inactive">VPN Off</span>
+    </div>
+  </header>
+
+  <nav id="modemenu" style="display:flex">
+    <div class="active"><a href="#">管理后台</a></div>
+    <div><a href="#">状态</a></div>
+    <div><a href="#">系统</a></div>
+  </nav>
+
+  <main id="maincontainer">
+    <aside id="mainmenu">
+      <div>
+        <ul class="mainmenu l1">
+          <li class="mainmenu-item-status selected"><a href="#">状态</a>
+            <ul class="mainmenu l2">
+              <li class="selected"><a href="#">概览</a></li>
+              <li><a href="#">防火墙</a></li>
+              <li><a href="#">系统日志</a></li>
+            </ul>
+          </li>
+          <li class="mainmenu-item-network active"><a href="#">网络</a>
+            <ul class="mainmenu l2">
+              <li><a href="#">接口</a></li>
+              <li><a href="#">路由</a></li>
+              <li><a href="#">DHCP/DNS</a></li>
+            </ul>
+          </li>
+          <li class="mainmenu-item-services"><a href="#">服务</a></li>
+          <li class="mainmenu-item-system"><a href="#">系统</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section id="maincontent">
+      <div id="tabmenu" style="display:block">
+        <ul class="cbi-tabmenu">
+          <li class="cbi-tab"><a href="#">概览</a></li>
+          <li><a href="#">路由表</a></li>
+          <li><a href="#">连接数</a></li>
+          <li><a href="#">实时图表</a></li>
+        </ul>
+      </div>
+
+      <div class="cbi-map">
+        <h2>概览</h2>
+
+        <div class="preview-grid">
+          <div class="preview-card"><span>CPU 负载</span><strong>0.18</strong><div class="progress"><div style="width:32%"></div></div></div>
+          <div class="preview-card"><span>内存占用</span><strong>41%</strong><div class="progress"><div style="width:41%"></div></div></div>
+          <div class="preview-card"><span>运行时间</span><strong>6 天</strong><div class="progress"><div style="width:68%"></div></div></div>
+        </div>
+
+        <div class="network-chart">
+          <div class="network-chart-head">
+            <h3>当前网速</h3>
+            <div class="network-chart-legend">
+              <div class="network-chart-speed download"><span>下载</span><strong id="downloadSpeed">0.0</strong> MB/s</div>
+              <div class="network-chart-speed upload"><span>上传</span><strong id="uploadSpeed">0.0</strong> MB/s</div>
+            </div>
+          </div>
+          <canvas id="speedChart" class="speed-chart" width="960" height="180" aria-label="上传和下载网速叠加曲线图"></canvas>
+        </div>
+
+        <div class="cbi-section">
+          <h3>接口</h3>
+          <div class="ifacebox">
+            <div class="ifacebox-head">WAN</div>
+            <div class="ifacebox-body">192.168.100.2<br><strong>2.5 Gbps</strong><span class="label">Online</span><small>端口速率 / 全双工</small></div>
+          </div>
+          <div class="ifacebox">
+            <div class="ifacebox-head">LAN</div>
+            <div class="ifacebox-body">192.168.1.1<br><strong>1 Gbps</strong><span class="label">Bridge</span><small>端口速率 / 全双工</small></div>
+          </div>
+          <div class="ifacebox">
+            <div class="ifacebox-head">LAN 2</div>
+            <div class="ifacebox-body">192.168.1.24<br><strong>1 Gbps</strong><span class="label">Active</span><small>端口速率 / 全双工</small></div>
+          </div>
+        </div>
+
+        <table>
+          <thead><tr><th>设备</th><th>地址</th><th>状态</th><th>速率</th></tr></thead>
+          <tbody>
+            <tr><td>MacBook</td><td>192.168.1.32</td><td><span class="label">Active</span></td><td>866 Mbps</td></tr>
+            <tr><td>NAS</td><td>192.168.1.8</td><td><span class="label">Active</span></td><td>1 Gbps</td></tr>
+            <tr><td>Phone</td><td>192.168.1.46</td><td><span class="label">Idle</span></td><td>286 Mbps</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="luci">Powered by LuCI / Theme OPENWRT</footer>
+  <script>
+    (() => {
+      const canvas = document.getElementById('speedChart');
+      const downloadValue = document.getElementById('downloadSpeed');
+      const uploadValue = document.getElementById('uploadSpeed');
+      const ctx = canvas.getContext('2d');
+      const downloadSamples = Array.from({ length: 72 }, (_, index) => {
+        const wave = Math.sin(index / 6) * 1.5 + Math.cos(index / 11) * .8;
+        return Math.max(.4, 4.8 + wave);
+      });
+      const uploadSamples = Array.from({ length: 72 }, (_, index) => {
+        const wave = Math.cos(index / 7) * .7 + Math.sin(index / 13) * .45;
+        return Math.max(.2, 1.4 + wave);
+      });
+
+      function cssVar(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      }
+
+      function drawChart() {
+        const ratio = window.devicePixelRatio || 1;
+        const bounds = canvas.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(bounds.width * ratio));
+        canvas.height = Math.max(1, Math.floor(bounds.height * ratio));
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        const width = bounds.width;
+        const height = bounds.height;
+        const max = 8;
+        const primary = cssVar('--md-sys-color-primary');
+        const upload = cssVar('--md-sys-color-tertiary');
+        const outline = cssVar('--md-sys-color-outline-variant');
+        const fill = cssVar('--md-sys-color-primary-container');
+
+        ctx.clearRect(0, 0, width, height);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = outline;
+        ctx.globalAlpha = .55;
+        for (let i = 1; i < 4; i++) {
+          const y = (height / 4) * i;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(width, y);
+          ctx.stroke();
+        }
+
+        function buildPath(samples) {
+          ctx.beginPath();
+          samples.forEach((sample, index) => {
+            const x = (index / (samples.length - 1)) * width;
+            const y = height - (sample / max) * (height - 18) - 9;
+            if (index === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+        }
+
+        function drawSeries(samples, color, lineWidth) {
+          buildPath(samples);
+          ctx.lineWidth = lineWidth;
+          ctx.strokeStyle = color;
+          ctx.stroke();
+        }
+
+        buildPath(downloadSamples);
+        ctx.lineTo(width, height);
+        ctx.lineTo(0, height);
+        ctx.closePath();
+        ctx.globalAlpha = .22;
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        drawSeries(downloadSamples, primary, 3);
+        drawSeries(uploadSamples, upload, 2.5);
+
+        const lastDownload = downloadSamples[downloadSamples.length - 1];
+        const lastUpload = uploadSamples[uploadSamples.length - 1];
+        downloadValue.textContent = lastDownload.toFixed(1);
+        uploadValue.textContent = lastUpload.toFixed(1);
+      }
+
+      function tick() {
+        const lastDownload = downloadSamples[downloadSamples.length - 1];
+        const lastUpload = uploadSamples[uploadSamples.length - 1];
+        const nextDownload = Math.max(.3, Math.min(7.8, lastDownload + (Math.random() - .42) * 1.2));
+        const nextUpload = Math.max(.2, Math.min(3.6, lastUpload + (Math.random() - .48) * .55));
+        downloadSamples.push(nextDownload);
+        uploadSamples.push(nextUpload);
+        downloadSamples.shift();
+        uploadSamples.shift();
+        drawChart();
+        requestAnimationFrame(() => setTimeout(tick, 850));
+      }
+
+      window.addEventListener('resize', drawChart);
+      tick();
+    })();
+  </script>
+</body>
+</html>

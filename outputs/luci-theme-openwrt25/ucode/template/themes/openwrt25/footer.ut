@@ -1,0 +1,16 @@
+{#
+ Copyright 2026 ZASENJC
+ Licensed to the public under the Apache License 2.0.
+-#}
+
+	</div>
+</div>
+
+<p class="luci">
+	Powered by {{ version.luciname }} ({{ version.luciversion }})
+</p>
+
+<script>L.require('menu-openwrt25')</script>
+
+</body>
+</html>
